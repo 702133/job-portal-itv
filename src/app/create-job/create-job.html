@@ -1,0 +1,40 @@
+<div *ngIf="isLoading; else createJobform">
+    <app-loader></app-loader>
+</div>
+
+<ng-template #createJobform>
+    <div class="container">
+  <form [formGroup]="jobForm" (ngSubmit)="handleSubmit()">
+    <div class="mb-3">
+      <input
+        formControlName="title"
+        type="text"
+        class="form-control"
+        id="title"
+        aria-describedby="emailHelp"
+        placeholder="Title"
+      />
+    </div>
+    <div class="mb-3">
+      <input
+        formControlName="description"
+        type="text"
+        class="form-control"
+        id="description"
+        placeholder="Description"
+      />
+    </div>
+    <div class="mb-3">
+      <input
+        formControlName="openings"
+        type="number"
+        class="form-control"
+        id="description"
+        placeholder="Total openings"
+      />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+</ng-template>
+

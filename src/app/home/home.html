@@ -1,0 +1,21 @@
+<div *ngIf="isLoading; else jobDetails">
+  <app-loader></app-loader>
+</div>
+
+<ng-template #jobDetails>
+  <div class="d-flex justify-content-center flex-wrap">
+    <div *ngFor="let job of jobs" class="m-2">
+      <div class="card" style="width: 18rem">
+        <div class="card-body">
+          <h5 class="card-title">{{ job.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-body-secondary">
+            {{ job.openings }}
+          </h6>
+          <p class="card-text">{{ job.description }}</p>
+          <button class="btn btn-primary me-2">Edit</button>
+          <button (click)="handleDelete(job.id)" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
